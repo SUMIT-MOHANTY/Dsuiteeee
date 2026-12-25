@@ -1,0 +1,183 @@
+{% extends 'todos/base.html' %}
+
+{% block title %}Delete Todo - Todo App{% endblock %}
+
+{% block extra_css %}
+<style>
+    .delete-header {
+        margin-bottom: 24px;
+    }
+    
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #667eea;
+        text-decoration: none;
+        font-size: 0.95rem;
+        margin-bottom: 16px;
+    }
+    
+    .back-link:hover {
+        text-decoration: underline;
+    }
+    
+    .delete-header h1 {
+        font-size: 1.6rem;
+        color: #333;
+    }
+    
+    .delete-warning {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .warning-icon {
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+    
+    .warning-text h3 {
+        color: #856404;
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+    }
+    
+    .warning-text p {
+        color: #856404;
+        opacity: 0.9;
+        font-size: 0.95rem;
+    }
+    
+    .todo-preview {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+    
+    .todo-preview h3 {
+        font-size: 0.8rem;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+    }
+    
+    .todo-preview .todo-title {
+        font-size: 1.3rem;
+        color: #333;
+        margin-bottom: 12px;
+    }
+    
+    .todo-preview .todo-meta {
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .todo-preview .todo-status {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-left: 8px;
+    }
+    
+    .todo-preview .todo-status.completed {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .todo-preview .todo-status.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+    
+    .delete-actions {
+        display: flex;
+        gap: 12px;
+    }
+    
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 1rem;
+    }
+    
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background: #c82333;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    }
+    
+    .btn-secondary {
+        background: #e9ecef;
+        color: #495057;
+    }
+    
+    .btn-secondary:hover {
+        background: #dee2e6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="delete-header">
+    <a href="{% url 'todo_list' %}" class="back-link">← Back to Todos</a>
+    <h1>🗑️ Delete Todo</h1>
+</div>
+
+<div class="delete-warning">
+    <span class="warning-icon">⚠️</span>
+    <div class="warning-text">
+        <h3>Warning: This action cannot be undone</h3>
+        <p>Are you sure you want to delete this todo? It will be permanently removed from your list.</p>
+    </div>
+</div>
+
+<div class="todo-preview">
+    <h3>Todo to Delete</h3>
+    <div class="todo-title">
+        {{ todo.title }}
+        {% if todo.completed %}
+        <span class="todo-status completed">Completed</span>
+        {% else %}
+        <span class="todo-status pending">Pending</span>
+        {% endif %}
+    </div>
+    <div class="todo-meta">
+        Created on {{ todo.created_at|date:"F d, Y" }} 
+        {% if todo.description %}
+        • Has description
+        {% endif %}
+    </div>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="delete-actions">
+        <button type="submit" class="btn btn-danger">🗑️ Yes, Delete Todo</button>
+        <a href="{% url 'todo_list' %}" class="btn btn-secondary">← Cancel</a>
+    </div>
+</form>
+{% endblock %}

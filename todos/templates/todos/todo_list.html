@@ -1,0 +1,178 @@
+{% extends 'todos/base.html' %}
+
+{% block title %}My Todos - Todo App{% endblock %}
+
+{% block extra_css %}
+<style>
+    .header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+    
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .todo-count {
+        color: #666;
+        font-size: 0.95rem;
+    }
+    
+    .todo-list {
+        list-style: none;
+    }
+    
+    .todo-item {
+        display: flex;
+        align-items: center;
+        padding: 16px;
+        border-bottom: 1px solid #e9ecef;
+        transition: background-color 0.2s;
+    }
+    
+    .todo-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .todo-item:last-child {
+        border-bottom: none;
+    }
+    
+    .todo-checkbox {
+        margin-right: 16px;
+    }
+    
+    .todo-checkbox input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+    
+    .todo-content {
+        flex: 1;
+    }
+    
+    .todo-title {
+        font-size: 1.1rem;
+        color: #333;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 4px;
+    }
+    
+    .todo-title:hover {
+        color: #667eea;
+    }
+    
+    .todo-title.completed {
+        text-decoration: line-through;
+        color: #888;
+    }
+    
+    .todo-meta {
+        font-size: 0.85rem;
+        color: #888;
+    }
+    
+    .todo-actions {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .btn-small {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+    
+    .btn-edit {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+    
+    .btn-edit:hover {
+        background: #bbdefb;
+    }
+    
+    .btn-delete {
+        background: #ffebee;
+        color: #c62828;
+    }
+    
+    .btn-delete:hover {
+        background: #ffcdd2;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+    
+    .empty-state h3 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+        color: #333;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="header-actions">
+    <a href="{% url 'todo_create' %}" class="btn btn-primary">
+        <span>+</span> New Todo
+    </a>
+    <span class="todo-count">{{ todo_list|length }} todo{{ todo_list|length|pluralize }}</span>
+</div>
+
+{% if todo_list %}
+<ul class="todo-list">
+    {% for todo in todo_list %}
+    <li class="todo-item">
+        <div class="todo-checkbox">
+            <input type="checkbox" {% if todo.completed %}checked{% endif %} 
+                   onchange="window.location.href='{% url "todo_update" todo.pk %}'">
+        </div>
+        <div class="todo-content">
+            <a href="{% url 'todo_detail' todo.pk %}" class="todo-title {% if todo.completed %}completed{% endif %}">
+                {{ todo.title }}
+            </a>
+            <div class="todo-meta">Created {{ todo.created_at|date:"M d, Y" }}</div>
+        </div>
+        <div class="todo-actions">
+            <a href="{% url 'todo_update' todo.pk %}" class="btn-small btn-edit">Edit</a>
+            <a href="{% url 'todo_delete' todo.pk %}" class="btn-small btn-delete">Delete</a>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+    <h3>No todos yet!</h3>
+    <p>Create your first todo to get started.</p>
+</div>
+{% endif %}
+{% endblock %}
