@@ -29,8 +29,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # App will be added in Wave 2
-    # 'todos',
+    # Todo app added in Wave 3
+    'todos',
 ]
 
 MIDDLEWARE = [

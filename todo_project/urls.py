@@ -1,12 +1,16 @@
 """
 URL configuration for todo_project.
+
+Includes:
+    - Admin URLs at /admin/
+    - Todo app URLs at /todos/
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+
 
 # Main URL patterns
-# App URLs will be included in Wave 3
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # path('', include('todos.urls')),  # To be added in Wave 3
+    path('todos/', include('todos.urls')),  # Added in Wave 3
 ]
